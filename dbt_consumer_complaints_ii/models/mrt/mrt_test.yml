@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: mrt_clean_consumer_complaints
+    schema: analytics
+    columns: 
+      - name: complaint_id
+        tests:
+          - not_null
+      - name: date_received
+        tests:
+          - not_null
+      - name: submitted_via
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['internet','not_internet']
+      - name: time_to_responde
+        tests:
+          - not_null
+      - name: state
+        tests: 
+          - not_null
+      - name: product
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['financial_services','accounts_and_cards','loans_and_credit']
+      - name: sub_product
+        tests: 
+          - not_null
+      - name: issue
+        tests:
+          - not_null
+      - name: sub_issue
+        tests: 
+          - not_null
+      - name: company_public_response
+        tests:
+          - not_null
+      - name: company_response_to_consumer
+        tests:
+          - not_null
+      - name: timely_response
+        tests:
+          - not_null
+          - accepted_values:
+              values: [True,False]
+
+  - name: mrt_kpi
+    schema: analytics
+    columns:
+      - name: complaint_id
+        tests:
+          - not_null
+      - name: avg_time_to_responde
+        tests:
+          - not_null
+      - name: rate_timely_response
+        tests:
+          - not_null
+      - name: month_date
+        tests: 
+          - not_null
+

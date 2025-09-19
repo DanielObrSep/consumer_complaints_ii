@@ -1,0 +1,19 @@
+# venv y cachés de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Artefactos de dbt
+dbt_consumer_complaints_ii/target/
+dbt_consumer_complaints_ii/logs/
+dbt_consumer_complaints_ii/dbt_packages/
+dbt_consumer_complaints_ii/seeds/clean_*.csv
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Logs
+logs/
+*.log
