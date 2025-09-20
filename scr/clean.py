@@ -125,7 +125,7 @@ def clean_consumer_complaints(df: pd.DataFrame) -> pd.DataFrame:
 
 # -------------- duckdb --------------------
 
-def save_duckdb(df: pd.DataFrame, db_path: Path, table: str | None = None, mode: str = "replace", layer: str = "clean", ) -> str:
+def save_duckdb(df: pd.DataFrame, db_path: Path, table: str | None = None, mode: str | None = None, layer: str = "clean", ) -> str:
     if duckdb is  None:
         info("DUCKDB no available, omit duckdb")
         return "DUCKDB NO AVAILABLE"
